@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d27">
+<title>إلى حسينه — من محمد ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--pink:#f47cae;--gold:#efd39a;--ink:#080d27;--muted:#b7b3c8}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Cairo,system-ui,sans-serif;color:#fff}
+body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 0%,#25244c 0,#111631 42%,#080d27 100%);display:flex;justify-content:center}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(1px 1px at 8% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 78% 22%,#ffe8b8 99%,transparent),radial-gradient(1px 1px at 44% 62%,#fff 99%,transparent),radial-gradient(1px 1px at 90% 77%,#fff 99%,transparent),radial-gradient(1px 1px at 20% 86%,#f8c9e1 99%,transparent);background-size:180px 180px}
+#app{position:relative;width:min(100%,520px);min-height:100svh;padding:26px 22px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.screen{display:none;width:100%;text-align:center;animation:fade .55s ease both}.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.heart{font-size:66px;line-height:1;filter:drop-shadow(0 0 18px #f47cae88);animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+h1{font-size:25px;margin:18px 0 10px;font-weight:700}h2{font-size:22px;margin:10px 0 16px}
+p{font-size:15px;line-height:2;color:#eee8f5;margin:10px auto;max-width:390px}
+.small{font-size:13px;color:var(--muted)}
+input{width:100%;max-width:330px;background:#090e28b8;border:1px solid #46405e;border-radius:13px;padding:14px 16px;color:white;text-align:center;font:600 18px Cairo;outline:none;margin:20px 0 12px}
+input:focus{border-color:var(--pink);box-shadow:0 0 18px #f47cae44}
+button{font-family:inherit;cursor:pointer;border:0}
+.gold{width:100%;max-width:330px;padding:12px 18px;border-radius:30px;color:#342744;background:linear-gradient(110deg,#f4dba8,#d6ad69);font-size:15px;font-weight:800;box-shadow:0 6px 20px #d5ad6940}
+.gold:active,.choice:active{transform:scale(.98)}
+.error{color:#ff9abb;min-height:24px;font-size:13px}
+.topline{position:absolute;top:18px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;color:#e9d6a9}
+.sound{border:1px solid #514b6c;background:#101632aa;color:#f7dca7;border-radius:50%;width:34px;height:34px}
+.counter{font-size:54px;color:#f2dcae;text-shadow:0 0 25px #f2dcae55;line-height:1.2;margin:18px 0}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:38px}
+.nav button{background:#121936;border:1px solid #59405d;color:#f6a3c8;width:42px;height:42px;border-radius:50%;font-size:20px}
+.dots{display:flex;gap:5px;align-items:center}.dots i{width:4px;height:4px;border-radius:50%;background:#8a829a}.dots i.on{width:18px;border-radius:9px;background:#e7c88e}
+.gift{width:94px;height:94px;margin:22px auto;border:1px solid #514b6c;border-radius:50%;display:grid;place-items:center;font-size:42px;background:#10163288;box-shadow:0 0 35px #eacb9a16}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px auto;max-width:390px}
+.choice{min-height:70px;border-radius:14px;border:1px solid #343b5e;background:#0e1734d9;color:#f8eefa;padding:12px;font-size:14px}
+.choice:hover{border-color:var(--pink);background:#251a3c}
+.photo-card{max-width:290px;margin:18px auto;padding:10px;border:1px solid #64536a;border-radius:18px;background:#141a34}
+.photo-placeholder{height:190px;border-radius:12px;background:linear-gradient(135deg,#3a2d48,#101b38);display:grid;place-items:center;font-size:55px}
+.final-hearts{font-size:32px;letter-spacing:8px;animation:float 2.5s infinite alternate}
+@keyframes float{to{transform:translateY(-12px)}}
+footer{position:fixed;bottom:8px;color:#77758f;font-size:10px}
+@media(min-height:760px){#app{padding-top:48px;padding-bottom:55px}}
+</style>
+</head>
+<body>
+<main id="app">
+<div class="topline"><span>♡ &nbsp; محمد × حسينه</span><button class="sound" id="sound" aria-label="تشغيل صوت">♫</button></div>
+
+<section class="screen active" id="s0">
+ <div class="heart">💗</div><h1>المفاجأة دي عشانك إنتِ يا حسينه</h1>
+ <p>في حاجة صغيرة مستنياك… لكن أول حاجة أدخلي كلمة السر.</p>
+ <input id="pass" type="password" inputmode="numeric" placeholder="كلمة السر" autocomplete="off">
+ <button class="gold" id="unlock">افتحي المفاجأة</button><div class="error" id="error"></div>
+ <p class="small">من محمد، بكل الحب ❤️</p>
+</section>
+
+<section class="screen" id="s1">
+ <div class="gift">🎁</div><h2>عندي ليكِ هدية صغيرة</h2>
+ <p>قبل ما تفتحيها، عايزك تعرفي إن وجودك في حياتي من أجمل الحاجات الحصلت لي.</p>
+ <button class="gold next">افتحي الهدية</button>
+</section>
+
+<section class="screen" id="s2">
+ <div class="heart">❤️</div><div class="counter" id="days">1110</div>
+ <h2>يوم من الحُب والذكريات</h2>
+ <p>من يوم 13 ديسمبر 2023، وكل يوم عندي معاكِ حكاية تستاهل أحتفظ بيها.</p>
+ <p class="small">13 / 12 / 2023 — بداية حكايتنا</p><button class="gold next">كمّلي</button>
+</section>
+
+<section class="screen" id="s3">
+ <div class="heart">💝</div><h2>يا حسينه…</h2>
+ <p>يمكن الكلام ما بقدر يوصف مكانتك عندي، لكن عايزك تعرفي إنك ما مجرد شخص في حياتي؛ إنتِ جزء جميل من أيامي، وسبب لابتسامات كتيرة.</p>
+ <p>— محمد</p><button class="gold next">لسه في كلام</button>
+</section>
+
+<section class="screen" id="s4">
+ <h2>✨ حكاياتنا الحلوة</h2>
+ <div class="photo-card"><img src="photo.jpg" alt="محمد وحسينه" style="display:block;width:100%;height:220px;object-fit:cover;border-radius:12px"><p class="small">مكان صورتنا أو ذكرياتنا المفضلة</p></div>
+ <p>كل لحظة بيناتنا عندها مكان خاص في قلبي. والصورة دي حتكون أحلى لما تضيفوا ذكرياتكم هنا.</p>
+ <button class="gold next">كمّلي</button>
+</section>
+
+<section class="screen" id="s5">
+ <div class="heart">💌</div><h2>رسالة ليكِ</h2>
+ <p>رغم الأيام وتفاصيل الحياة، لسه اختياري ليكِ من قلبي. بتمنى نفضل سند لبعض، ونكبر مع بعض، ونعيش أيام أجمل من كل الحلمنا بيهو.</p>
+ <p>ربنا يديم المحبة ويكتب لينا الخير بالحلال.</p><button class="gold next">عندي سؤال</button>
+</section>
+
+<section class="screen" id="s6">
+ <h2>لو رجع بيك الزمن… 💗</h2><p>كنتِ حتختاري نبدأ حكايتنا من جديد؟</p>
+ <div class="choices"><button class="choice" data-next="yes">أكيد، ألف مرة ❤️</button><button class="choice" data-next="yes">من غير تردد 🥹</button><button class="choice" data-next="yes">إنت عارف الإجابة 💞</button><button class="choice" data-next="yes">طبعاً يا محمد</button></div>
+</section>
+
+<section class="screen" id="s7">
+ <h2>آخر سؤال… 🥺</h2><p>عارفة إنك غالية عندي قدر شنو؟</p>
+ <div class="choices"><button class="choice" data-next="end">قد الدنيا كلها 💗</button><button class="choice" data-next="end">أكتر مما بتتخيلي</button><button class="choice" data-next="end">وريني إنت 😍</button><button class="choice" data-next="end">مافي كلام بوصف</button></div>
+</section>
+
+<section class="screen" id="s8">
+ <div class="final-hearts">💗 ✨ 💗</div><div class="heart">💖</div>
+ <h1>بحبك يا حسينه</h1>
+ <p>شكراً لأنك جزء من حكايتي. أتمنى تكون أيامنا الجاية مليانة مودة وراحة وفرح، ونفضل نختار بعض كل يوم.</p>
+ <h2>من محمد ليكِ، بكل الحب ❤️</h2>
+ <button class="gold" id="again">ارجعي عيشي المفاجأة تاني</button>
+</section>
+
+<div class="nav" id="nav" style="display:none"><button id="prev">‹</button><div class="dots" id="dots"></div><button id="forward">›</button></div>
+</main>
+<footer>صُنعت بحب ❤️</footer>
+<script>
+const screens=[...document.querySelectorAll('.screen')];let current=0;
+const nav=document.getElementById('nav'),dots=document.getElementById('dots');
+for(let i=0;i<screens.length;i++){let d=document.createElement('i');if(i===0)d.className='on';dots.appendChild(d)}
+function show(n){current=Math.max(0,Math.min(screens.length-1,n));screens.forEach((s,i)=>s.classList.toggle('active',i===current));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===current));nav.style.display=(current===0||current===8)?'none':'flex';}
+function next(){show(current+1)}
+document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',next));
+document.getElementById('unlock').addEventListener('click',()=>{if(document.getElementById('pass').value==='2023'){document.getElementById('error').textContent='';show(1)}else{document.getElementById('error').textContent='كلمة السر ما صحيحة، حاولي تاني ❤️'}});
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('unlock').click()});
+document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('forward').onclick=next;
+document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>show(b.dataset.next==='end'?8:7));
+document.getElementById('again').onclick=()=>{document.getElementById('pass').value='';show(0)};
+const start=new Date('2023-12-13T00:00:00');const today=new Date();const elapsed=Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate())-start)/86400000);document.getElementById('days').textContent=elapsed;
+let audioCtx=null,playing=false;
+document.getElementById('sound').onclick=()=>{const b=document.getElementById('sound');if(!audioCtx){const A=window.AudioContext||window.webkitAudioContext;if(A){audioCtx=new A();let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=261.63;gain.gain.value=0.012;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();b.textContent='♪';b.title='صوت تجريبي هادئ';}}else{audioCtx.suspend();audioCtx=null;b.textContent='♫';}};
+</script>
+</body></html>
